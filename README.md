@@ -3,7 +3,8 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/loetech1/co2-bubble-rate/raw/refs/heads/main/downloads/co2-bubble-rate-0.6.0-debug.apk">Download v0.6.0 APK</a></strong> &nbsp; · &nbsp;
+  <strong><a href="https://github.com/loetech1/co2-bubble-rate/raw/refs/heads/main/downloads/co2-bubble-rate-0.6.0-debug.apk">Download v0.6.0 debug APK</a></strong> &nbsp; · &nbsp;
+  <a href="docs/apk-verification-v0.6.0.md">Verify the APK</a> &nbsp; · &nbsp;
   <a href="#first-reading">First reading</a> &nbsp; · &nbsp;
   <a href="docs/measurement.md">Calibration &amp; tests</a> &nbsp; · &nbsp;
   <a href="#build-from-source">Build from source</a>
@@ -20,6 +21,12 @@ Point your Android phone at the CO₂ bubble counter on a planted aquarium. Draw
 </p>
 
 <p align="center"><sub>Start screen · Local video replay · Detection settings<br>Captured from the v0.6.0 interface in desktop Chrome at a phone-sized viewport.</sub></p>
+
+## Before installing
+
+This is a **debug build for testing**. The [verification report](docs/apk-verification-v0.6.0.md) links the exact source commit, lists file hashes and explains how to repeat the comparison. On the original build machine, a clean build with the original key matched the APK byte for byte. With a fresh key, only the signing block changed.
+
+[Reviewing with AI? Start with this prompt.](docs/apk-verification-v0.6.0.md#prompt-for-an-ai-reviewer) A source review alone cannot confirm what is in a downloaded APK.
 
 ## First reading
 
