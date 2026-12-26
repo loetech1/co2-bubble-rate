@@ -1,0 +1,17 @@
+.gradle/
+.toolchain/
+.idea/
+**/build/
+local.properties
+*.iml
+*.keystore
+*.jks
+*.p12
+*.pem
+*.raw
+*.mp4
+*.log
+test-results/*
+!test-results/.gitkeep
+*.apk
+!downloads/co2-bubble-rate-0.6.0-debug.apk

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 292" role="img" aria-labelledby="title sub">
+  <title id="title">CO₂ Bubble Rate</title>
+  <desc id="sub">An Android aquarium bubble counter with a trace of optical peaks from the test recording</desc>
+  <defs>
+    <linearGradient id="back"><stop stop-color="#09131a"/><stop offset="1" stop-color="#102d32"/></linearGradient>
+    <linearGradient id="area" x2="0" y2="1"><stop stop-color="#65ffd0" stop-opacity=".4"/><stop offset="1" stop-color="#63e7c3" stop-opacity="0"/></linearGradient>
+    <radialGradient id="glass" fx=".35" fy=".3"><stop stop-color="#133539"/><stop offset=".86" stop-color="#144346"/><stop offset="1" stop-color="#2e7469"/></radialGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#255056" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1220" height="292" rx="25" fill="url(#back)"/>
+  <g transform="translate(51 74)" stroke="#72f4c7" stroke-linecap="round">
+    <path d="M0 36V12H24M110 12H134V36M134 111V135H110M24 135H0V111" stroke-width="4" fill="none"/>
+    <g fill="url(#glass)" stroke-width="2.2">
+      <circle cx="54" cy="91" r="32"/><circle cx="88" cy="45" r="19"/><circle cx="48" cy="22" r="9"/>
+    </g>
+    <path d="M33 88Q35 72 50 70M76 44Q77 36 85 34" stroke="#d7fff3" fill="none" stroke-width="4.5"/>
+  </g>
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <text x="230" y="89" fill="#73f5c7" font-size="19" font-weight="bold" letter-spacing="3.2">ANDROID  /  v0.6.0</text>
+    <text x="226" y="164" font-size="66" font-weight="bold" letter-spacing="-2.8" fill="#f2fafb">CO₂ Bubble Rate</text>
+    <text x="230" y="214" fill="#bcdbdc" font-size="25">Count aquarium bubbles with your camera.</text>
+  </g>
+  <rect x="740" y="50" width="434" height="192" rx="12" fill="url(#grid)"/>
+  <polygon points="747,236 747,213 756,210 765,205 774,146 784,139 793,194 802,201 811,200 820,157 829,101 838,195 847,195 857,192 866,164 875,81 884,210 893,210 902,207 911,177 920,78 930,219 939,219 948,216 957,185 966,76 975,222 984,222 994,216 1003,189 1012,77 1021,221 1030,220 1039,205 1048,180 1057,98 1067,222 1076,221 1085,213 1094,194 1103,114 1112,212 1121,222 1130,222 1140,204 1149,137 1158,182 1167,222 1167,236" fill="url(#area)"/>
+  <path d="M747 185H1167" stroke="#ffbf6e" stroke-width="2" stroke-dasharray="6 6"/>
+  <polyline points="747,213 756,210 765,205 774,146 784,139 793,194 802,201 811,200 820,157 829,101 838,195 847,195 857,192 866,164 875,81 884,210 893,210 902,207 911,177 920,78 930,219 939,219 948,216 957,185 966,76 975,222 984,222 994,216 1003,189 1012,77 1021,221 1030,220 1039,205 1048,180 1057,98 1067,222 1076,221 1085,213 1094,194 1103,114 1112,212 1121,222 1130,222 1140,204 1149,137 1158,182 1167,222" fill="none" stroke="#6af2c5" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <g fill="#bdffe8"><circle cx="784" cy="139" r="5"/><circle cx="829" cy="101" r="5"/><circle cx="875" cy="81" r="5"/><circle cx="920" cy="78" r="5"/><circle cx="966" cy="76" r="5"/><circle cx="1012" cy="77" r="5"/><circle cx="1057" cy="98" r="5"/><circle cx="1103" cy="114" r="5"/><circle cx="1149" cy="137" r="5"/></g>
+</svg>

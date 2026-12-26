@@ -1,0 +1,195 @@
+:root {
+  color-scheme: dark;
+  --bg: #0a1116;
+  --ink: #f1f7f8;
+  --mint: #6bf1c3;
+  --soft: #a2b6bf;
+  --dim: #81959f;
+  --edge: #25343c;
+  --panel: #15232b;
+  --gold: #ffc272;
+  font: 15px/1.35 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3 { margin: 0 }
+[hidden] { display: none !important }
+main {
+  margin: auto;
+  max-width: 620px;
+  padding: 0 16px max(14px, env(safe-area-inset-bottom));
+  min-height: 565px;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1.3vh, 14px);
+}
+main > * { flex: none }
+header, footer, .statusRow, .sense, .switch, .signalHead, .scaleRow, #manualRow, .sheetHead, .sectionHead, #playback {
+  display: flex;
+  align-items: center;
+}
+header { height: 49px; padding-top: 7px; gap: 9px }
+.logo { width: 25px; height: 29px; fill: none; stroke: var(--mint); stroke-width: 2.5 }
+h1 { font-size: 19px; font-weight: 680; letter-spacing: -0.65px }
+button, input, select { font: inherit; color: inherit; accent-color: var(--mint); min-width: 0 }
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 15px;
+  background: #1b2a33;
+  font-weight: 600;
+  border: 1px solid #2b3c46;
+  border-radius: 13px;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+button:active { filter: brightness(1.24); transform: scale(.98) }
+button:disabled { opacity: .6 }
+:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px }
+button svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round }
+button.plain, button.text { border: 0; background: none; padding: 0; color: var(--soft) }
+#tune, #close { margin: 0 -9px 0 auto }
+#tune svg { width: 23px; height: 23px; color: var(--ink) }
+#tapCheck { margin-left: auto; padding: 0 11px; min-height: 36px; font-size: 13px; color: #9ddaff }
+#tapCheck:not([hidden]) + #tune { margin-left: 0 }
+#tapCheck[aria-pressed=true] { background: #154262 }
+#comparison { display: flex; gap: 10px; align-items: center }
+#comparison div { text-align: center; min-width: 84px }
+#tapRate, #tapCount { display: block }
+#tapRate { font-size: 18px; color: #9ddaff }
+#tapCount { font-size: 12px; color: var(--soft) }
+#tapPad { background: #9ddaff; color: #062333; flex: 1; padding: 0 5px; touch-action: none; min-height: 51px }
+#tapDone { padding: 0 11px }
+.viewer {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  flex: 1 0 155px;
+  max-height: 54vh;
+  background: #070c10;
+  border-radius: 21px;
+  box-shadow: 0 0 0 1px #24363e;
+}
+video, #overlay, #placeholder { position: absolute; inset: 0; width: 100%; height: 100% }
+video { object-fit: cover }
+.viewer.fit video { object-fit: contain }
+#overlay { touch-action: none }
+#placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 50% 42%, #22595055, transparent 67%),
+    radial-gradient(#31495188 .8px, transparent 1px) 50% 50%/17px 17px, #101e25;
+  gap: 5px;
+}
+.illustration { width: min(84%, 290px); height: 56%; max-height: 212px; margin: -7px 0 5px }
+#placeholder strong { font-size: 17px; font-weight: 600; letter-spacing: -.4px }
+#placeholder span, #aimHint { color: #b5c9cf; font-size: 13px }
+.source, #fit, #aimHint { position: absolute; background: #071116c9; border: 1px solid #ffffff1a; backdrop-filter: blur(8px); border-radius: 10px }
+.source { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; left: 11px; top: 11px; padding: 7px 10px; pointer-events: none }
+.source i, .statusRow i, #pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); flex: none }
+.source.paused i { background: var(--dim) }
+#fit { right: 9px; top: 8px; padding: 0 11px; min-height: 40px; font-size: 12px; gap: 5px }
+#fit svg { width: 16px }
+#aimHint { left: 50%; bottom: 12px; transform: translateX(-50%); padding: 7px 12px; white-space: nowrap; pointer-events: none; color: white }
+#playback { position: absolute; inset: auto 0 0; padding: 4px 12px 3px 0; gap: 6px; background: linear-gradient(transparent, #05090ecf 35%) }
+#playback button { border: 0; background: none; font-size: 18px; padding: 0 }
+#position { font-size: 12px; min-width: 46px; text-align: right }
+input[type=range] { width: 100%; height: 36px; margin: 0; cursor: pointer }
+#reading { --accent: var(--soft); padding: 3px 0 0 }
+#reading[data-kind="good"] { --accent: var(--mint) }
+#reading[data-kind="caution"] { --accent: var(--gold) }
+#reading[data-kind="caution"] .rateRow strong { color: var(--gold) }
+#reading[data-kind="caution"] #count { color: var(--ink) }
+.rateRow { display: grid; grid-template-columns: 1.34fr 1fr .8fr; align-items: end }
+.rateRow div { text-align: center; position: relative; min-width: 0 }
+.rateRow div + div:before { content: ""; position: absolute; background: var(--edge); width: 1px; height: 67%; bottom: 8%; left: 0 }
+.rateRow strong, .rateRow span { display: block }
+.rateRow strong { font-size: clamp(29px, 8.6vw, 48px); font-weight: 580; line-height: 1.1; letter-spacing: -1.5px; color: var(--ink) }
+#bpm { font-size: clamp(36px, 11.8vw, 66px); font-weight: 660; letter-spacing: -2px; line-height: 1.03; color: var(--mint) }
+.rateRow span { color: var(--soft); font-size: 12px; margin-top: 4px }
+#count { font-size: clamp(22px, 6.3vw, 32px); line-height: 1.42; letter-spacing: -.6px }
+.statusRow { min-height: 30px; gap: 8px; padding: 8px 3px 0; color: var(--accent); justify-content: center; font-size: 13px; text-align: center; font-weight: 500 }
+.statusRow i { background: var(--accent) }
+.scope { background: #101c23; border: 1px solid var(--edge); border-radius: 16px; padding: 10px 13px 7px }
+.signalHead { gap: 7px; font-size: 12px; color: var(--soft); margin-bottom: 8px }
+h2, .sense > span, h3 { color: var(--ink); font-size: 15px; font-weight: 610; letter-spacing: -.25px }
+#pulse { width: 9px; height: 9px; background: #32464e }
+#pulse.active { background: var(--mint); box-shadow: 0 0 10px #4ff8baaa }
+.key { width: 16px; margin-left: auto; border-top: 1.5px dashed var(--gold) }
+#thresholdText { color: var(--gold) }
+.plot { height: clamp(65px, 11vh, 126px); display: flex; gap: 12px }
+#chart { display: block; width: 0; flex: 1; height: 100% }
+.meter { position: relative; width: 14px; background: #233740; border-radius: 3px }
+#signal, #threshold, #peak { position: absolute; left: 0; width: 100%; bottom: 0 }
+#signal { background: var(--mint); border-radius: 3px; transform-origin: bottom; height: 100%; transform: scaleY(0) }
+#threshold { width: 22px; left: -4px; height: 2px; background: var(--gold) }
+#peak { height: 2px; background: #ebfff9 }
+.scaleRow { justify-content: space-between; gap: 5px; font-size: 11px; color: var(--dim); padding-top: 5px }
+#meterText { color: var(--soft) }
+.sense { justify-content: space-between }
+.switch { padding: 3px; background: #16232b; border-radius: 13px }
+.switch button { border: 0; min-height: 39px; font-size: 14px; border-radius: 10px; background: transparent; color: var(--soft); min-width: 69px; padding: 0 9px }
+.switch button[aria-pressed=true] { background: #24433e; color: var(--mint); box-shadow: 0 1px 4px #0003 }
+#manualRow { gap: 11px; font-size: 12px; color: var(--soft); margin: -6px 0 }
+output { color: var(--mint) }
+footer { gap: 9px }
+footer button { min-height: 51px; font-size: 15px }
+.primary { flex: 1; background: var(--mint); border: none; color: #062b22; font-weight: 670 }
+.primary.stop { background: #263139; color: #ffb6af }
+.stop #cameraIcon { display: none }
+.stop:before { content: ""; width: 13px; height: 13px; border-radius: 3px; background: currentColor }
+#reset { padding: 0; width: 51px }
+dialog { width: min(100%, 620px); max-width: none; max-height: 90vh; border: 1px solid #354751; border-bottom: 0; border-radius: 22px 22px 0 0; color: var(--ink); padding: 0; background: #101b22; margin: auto auto 0; overscroll-behavior: contain }
+dialog::backdrop { background: #0009 }
+.sheet { padding: 0 20px 26px }
+.sheetHead { padding: 9px 0 0; position: sticky; top: 0; background: #101b22 }
+.sheetHead h2 { font-size: 19px }
+#close { font-size: 28px; font-weight: 400 }
+.sheet p { font-size: 13px; color: var(--soft); line-height: 1.5; margin: 7px 0 14px }
+.sheet > label { display: block; margin: 13px 0 6px; font-size: 14px }
+.sheet > .repeatSetting { display: flex; align-items: center; gap: 10px; margin-top: 4px; min-height: 40px }
+#filterRepeats { margin: 0; width: 20px; height: 20px }
+.sheet output { float: right }
+select, input[type=number] { width: 100%; min-height: 44px; border-radius: 10px; border: 1px solid #324550; padding: 9px; color: var(--ink); background: var(--bg); font-size: 16px }
+.sectionHead { justify-content: space-between; margin: 9px 0 5px; border-top: 1px solid var(--edge); padding-top: 9px }
+button.text { color: var(--mint); font-size: 14px }
+.roiGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px }
+.roiGrid label { color: var(--soft); font-size: 12px }
+.roiGrid input { margin-top: 6px; padding: 7px }
+#applyRoi { width: 100%; margin-top: 12px; font-size: 14px }
+summary { padding: 12px 0; cursor: pointer; font-weight: 600 }
+@media (max-height: 700px) {
+  main { gap: 6px; padding-bottom: 9px }
+  header { height: 44px; padding-top: 0 }
+  .viewer { flex-basis: 142px }
+  .scope { padding: 7px 11px 5px }
+  .plot { height: 62px }
+  .signalHead { margin-bottom: 5px }
+  .statusRow { padding-top: 4px; min-height: 24px }
+  #bpm { font-size: 37px }
+  footer button { min-height: 46px }
+}
+@media (max-width: 370px) {
+  main { padding-left: 11px; padding-right: 11px }
+  footer button { font-size: 14px; padding: 0 11px }
+  .switch button { min-width: 57px; padding: 0 7px }
+  #tapPad, #tapDone { font-size: 13px }
+  #tapCheck { padding: 0 7px }
+  header { gap: 6px }
+  h1 { font-size: 17px }
+  .statusRow { font-size: 12px }
+  .signalHead { gap: 5px; font-size: 11px }
+  .roiGrid { grid-template-columns: 1fr 1fr }
+}
